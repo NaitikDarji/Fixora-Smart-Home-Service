@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fixora - Payments & Wallet</title>
+    <link rel="stylesheet" href="/static/customer/customer-portal.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+  </head>
+  <body>
+    <div class="customer-shell">
+      <aside class="customer-sidebar">
+        <a class="customer-brand" href="/customer/dashboard/"
+          ><i class="bi bi-tools"></i> Fixora</a
+        >
+        <nav class="customer-nav">
+          <a href="/customer/dashboard/"><i class="bi bi-grid"></i> Dashboard</a
+          ><a href="/customer/my-bookings/"
+            ><i class="bi bi-calendar-check"></i> My Bookings</a
+          ><a class="active" href="/customer/payments-wallet/"
+            ><i class="bi bi-wallet2"></i> Payments & Wallet</a
+          ><a href="/customer/track-service/"
+            ><i class="bi bi-geo-alt"></i> Track Service</a
+          ><a href="/customer/reviews-ratings/"
+            ><i class="bi bi-star"></i> Reviews & Ratings</a
+          ><a href="/customer/profile/"><i class="bi bi-person"></i> Profile</a
+          ><button data-customer-logout type="button">
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </button>
+        </nav>
+      </aside>
+      <main class="customer-content">
+        <header class="customer-header">
+          <div>
+            <p class="customer-kicker">Payments</p>
+            <h1>Payments & Wallet</h1>
+            <p class="customer-muted">
+              See payment methods and your booking payment history.
+            </p>
+          </div>
+        </header>
+        <section class="customer-grid">
+          <article class="customer-card">
+            <h2>Wallet Balance</h2>
+            <div class="customer-number">₹0</div>
+            <p class="customer-muted">No wallet credit added</p>
+          </article>
+          <article class="customer-card">
+            <h2>Online Payments</h2>
+            <div class="customer-number" id="onlineCount">0</div>
+            <p class="customer-muted">Online payment selection only; no charge is processed.</p>
+          </article>
+          <article class="customer-card">
+            <h2>Cash Payments</h2>
+            <div class="customer-number" id="cashCount">0</div>
+            <p class="customer-muted">Pay on service bookings</p>
+          </article>
+        </section>
+        <section class="customer-panel">
+          <h2>Payment history</h2>
+          <div class="customer-table-wrap">
+            <table class="customer-table">
+              <thead>
+                <tr>
+                  <th>Booking</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="paymentRows"></tbody>
+            </table>
+          </div>
+          <p id="paymentEmpty" class="customer-empty" hidden>
+            No payment history yet.
+          </p>
+        </section>
+      </main>
+    </div>
+    <script src="/static/customer/customer-portal.js"></script>
+    <script>initCustomerPage("payments");</script>
+  </body>
+</html>

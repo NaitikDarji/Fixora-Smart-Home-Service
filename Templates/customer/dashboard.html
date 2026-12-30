@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fixora - Customer Dashboard</title>
+    <link rel="stylesheet" href="/static/customer/customer-portal.css" />
+    <link rel="stylesheet" href="/static/css/bookings.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+  </head>
+  <body>
+    <div class="customer-shell">
+      <aside class="customer-sidebar">
+        <a class="customer-brand" href="/customer/dashboard/">
+          <i class="bi bi-tools"></i> Fixora
+        </a>
+        <nav class="customer-nav">
+          <a class="active" href="/customer/dashboard/"
+            ><i class="bi bi-grid"></i> Dashboard</a
+          >
+          <a href="/customer/my-bookings/"
+            ><i class="bi bi-calendar-check"></i> My Bookings</a
+          >
+          <a href="/customer/payments-wallet/"
+            ><i class="bi bi-wallet2"></i> Payments & Wallet</a
+          >
+          <a href="/customer/track-service/"
+            ><i class="bi bi-geo-alt"></i> Track Service</a
+          >
+          <a href="/customer/reviews-ratings/"
+            ><i class="bi bi-star"></i> Reviews & Ratings</a
+          >
+          <a href="/customer/profile/"><i class="bi bi-person"></i> Profile</a>
+          <button data-customer-logout type="button">
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </button>
+        </nav>
+      </aside>
+
+      <main class="customer-content">
+        <header class="customer-header">
+          <div>
+            <p class="customer-kicker">Customer space</p>
+            <h1>Welcome, <span data-customer-name>Customer</span>.</h1>
+            <p class="customer-muted">
+              Book and manage every home service from one place.
+            </p>
+          </div>
+          <nav class="customer-header-actions" aria-label="Dashboard shortcuts">
+            <a class="btn btn-outline-primary" href="/customer/home/">Home</a>
+            <a class="btn btn-outline-primary" href="/customer/my-bookings/">
+              <i class="bi bi-calendar-check"></i> My Bookings
+            </a>
+            <a class="btn btn-primary" href="/customer/services/">
+              <i class="bi bi-search"></i> Browse Services
+            </a>
+          </nav>
+        </header>
+
+        <section class="customer-grid">
+          <article class="customer-card">
+            <h2>Total Bookings</h2>
+            <div class="customer-number" id="dashboardBookingCount">0</div>
+            <p class="customer-muted">Your service requests</p>
+          </article>
+          <article class="customer-card">
+            <h2>Pending Services</h2>
+            <div class="customer-number" id="dashboardPendingCount">0</div>
+            <p class="customer-muted">Waiting for completion</p>
+          </article>
+          <article class="customer-card">
+            <h2>Need help?</h2>
+            <div class="customer-number"><i class="bi bi-headset"></i></div>
+            <p class="customer-muted">Support is available for your bookings</p>
+          </article>
+        </section>
+
+        <section class="customer-panel customer-otp-panel d-none" id="customerOtpBox">
+          <div class="customer-header mb-3">
+            <div>
+              <p class="customer-kicker">Verification</p>
+              <h2>Service OTP</h2>
+            </div>
+          </div>
+          <div class="customer-otp-code" id="customerOtpValue">000000</div>
+          <p class="customer-muted mb-0" id="customerOtpStatus">
+            Your OTP will appear here when the provider generates it.
+          </p>
+        </section>
+
+        <div class="customer-otp-modal d-none" id="customerOtpModal" aria-hidden="true">
+          <div class="customer-otp-backdrop" data-close-customer-otp="true"></div>
+          <div class="customer-otp-dialog" role="dialog" aria-modal="true" aria-labelledby="customerOtpTitle">
+            <div class="customer-otp-header">
+              <div>
+                <p class="customer-kicker">Service OTP</p>
+                <h3 id="customerOtpTitle">Your verification code</h3>
+              </div>
+              <button type="button" class="customer-otp-close" data-close-customer-otp="true" aria-label="Close OTP popup">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+            <div class="customer-otp-body">
+              <div class="customer-otp-code" id="customerOtpModalCode">000000</div>
+              <p class="customer-muted mb-0" id="customerOtpModalStatus">OTP will appear here.</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="booking-form-card mb-4">
+          <h3><i class="bi bi-calendar-plus"></i> Book a Service</h3>
+          <p>
+            Enter your service details, payment method, and preferred schedule.
+          </p>
+          <div id="loginWarning" class="alert alert-warning text-center d-none">
+            Please login as a customer to access bookings.
+          </div>
+          <div id="customerBookingArea">
+            <form id="bookingForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="serviceName"
+                    >Service Name</label
+                  >
+                  <input
+                    id="serviceName"
+                    class="form-control"
+                    placeholder="Select a service"
+                    readonly
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="serviceCategory"
+                    >Service Category</label
+                  >
+                  <input
+                    id="serviceCategory"
+                    class="form-control"
+                    placeholder="Service category"
+                    readonly
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="customerName"
+                    >Customer Name</label
+                  >
+                  <input id="customerName" class="form-control" readonly />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="providerName">Provider</label>
+                  <input
+                    id="providerName"
+                    class="form-control"
+                    value="Provider will be assigned"
+                    readonly
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="bookingDate"
+                    >Booking Date</label
+                  >
+                  <input
+                    id="bookingDate"
+                    class="form-control"
+                    type="date"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="bookingTime"
+                    >Booking Time</label
+                  >
+                  <input
+                    id="bookingTime"
+                    class="form-control"
+                    type="time"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="contactNumber"
+                    >Contact Number</label
+                  >
+                  <input
+                    id="contactNumber"
+                    class="form-control"
+                    type="tel"
+                    placeholder="Enter contact number"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="address">Address</label>
+                  <input
+                    id="address"
+                    class="form-control"
+                    placeholder="Enter service address"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="bookingDescription"
+                    >Describe Your Requirement</label
+                  >
+                  <textarea
+                    id="bookingDescription"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Tell us what needs to be fixed or serviced..."
+                    required
+                  ></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="paymentMethod"
+                    >Payment Method</label
+                  >
+                  <select id="paymentMethod" class="form-control" required>
+                    <option value="">Choose payment method</option>
+                    <optgroup label="Online Payment">
+                      <option value="UPI">UPI</option>
+                      <option value="Debit Card">Debit Card</option>
+                      <option value="Credit Card">Credit Card</option>
+                      <option value="Net Banking">Net Banking</option>
+                      <option value="Mobile Wallet">Mobile Wallet</option>
+                    </optgroup>
+                    <optgroup label="Cash Payment">
+                      <option value="Cash Payment">Cash Payment</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="serviceAmount"
+                    >Amount to Pay</label
+                  >
+                  <input
+                    id="serviceAmount"
+                    class="form-control"
+                    type="text"
+                    value="Price will be confirmed"
+                    readonly
+                  />
+                </div>
+                <div
+                  class="col-12 payment-details d-none"
+                  id="upiPaymentDetails"
+                >
+                  <div class="payment-details-box">
+                    <label class="form-label" for="upiApp">UPI App</label>
+                    <select id="upiApp" class="form-control">
+                      <option value="">Choose UPI app</option>
+                      <option value="Google Pay">Google Pay</option>
+                      <option value="PhonePe">PhonePe</option>
+                      <option value="Paytm">Paytm</option>
+                      <option value="BHIM UPI">BHIM UPI</option>
+                      <option value="Other UPI App">Other UPI App</option>
+                    </select>
+                    <label class="form-label mt-3" for="upiId">UPI ID</label>
+                    <input
+                      id="upiId"
+                      class="form-control"
+                      placeholder="example@upi"
+                    />
+                    <div class="upi-qr-section mt-4">
+                      <p class="mb-2"><strong>Scan to Pay</strong></p>
+                      <div id="upiQrCode" class="upi-qr-code"></div>
+                      <small class="text-muted"
+                        >Scan this QR code to pay the displayed service
+                        amount.</small
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="col-12 payment-details d-none"
+                  id="cardPaymentDetails"
+                >
+                  <div class="payment-details-box">
+                    <div class="row g-3">
+                      <div class="col-12">
+                        <label class="form-label" for="cardHolderName"
+                          >Card Holder Name</label
+                        ><input
+                          id="cardHolderName"
+                          class="form-control"
+                          placeholder="Name on card"
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label" for="cardNumber"
+                          >Card Number</label
+                        ><input
+                          id="cardNumber"
+                          class="form-control"
+                          inputmode="numeric"
+                          maxlength="19"
+                          placeholder="1234 5678 9012 3456"
+                        />
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label" for="cardExpiry">Expiry</label
+                        ><input
+                          id="cardExpiry"
+                          class="form-control"
+                          maxlength="5"
+                          placeholder="MM/YY"
+                        />
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label" for="cardCvv">CVV</label
+                        ><input
+                          id="cardCvv"
+                          class="form-control"
+                          type="password"
+                          inputmode="numeric"
+                          maxlength="4"
+                          placeholder="CVV"
+                        />
+                      </div>
+                    </div>
+                    <small class="text-muted d-block mt-3"
+                      >Full card details are not saved.</small
+                    >
+                  </div>
+                </div>
+                <div
+                  class="col-12 payment-details d-none"
+                  id="netBankingDetails"
+                >
+                  <div class="payment-details-box">
+                    <label class="form-label" for="netBankingBank"
+                      >Bank Name</label
+                    ><select id="netBankingBank" class="form-control">
+                      <option value="">Choose your bank</option>
+                      <option value="State Bank of India">
+                        State Bank of India
+                      </option>
+                      <option value="HDFC Bank">HDFC Bank</option>
+                      <option value="ICICI Bank">ICICI Bank</option>
+                      <option value="Axis Bank">Axis Bank</option>
+                      <option value="Kotak Mahindra Bank">
+                        Kotak Mahindra Bank
+                      </option>
+                      <option value="Other Bank">Other Bank</option></select
+                    ><label class="form-label mt-3" for="ifscCode"
+                      >IFSC Code</label
+                    ><input
+                      id="ifscCode"
+                      class="form-control"
+                      maxlength="11"
+                      placeholder="Example: HDFC0001234"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="col-12 payment-details d-none"
+                  id="walletPaymentDetails"
+                >
+                  <div class="payment-details-box">
+                    <label class="form-label" for="walletName"
+                      >Mobile Wallet</label
+                    ><select id="walletName" class="form-control">
+                      <option value="">Choose wallet</option>
+                      <option value="Paytm Wallet">Paytm Wallet</option>
+                      <option value="PhonePe Wallet">PhonePe Wallet</option>
+                      <option value="Amazon Pay">Amazon Pay</option>
+                      <option value="Mobikwik">Mobikwik</option>
+                      <option value="Other Wallet">Other Wallet</option></select
+                    ><label class="form-label mt-3" for="walletNumber"
+                      >Wallet Mobile Number</label
+                    ><input
+                      id="walletNumber"
+                      class="form-control"
+                      maxlength="10"
+                      placeholder="Enter wallet mobile number"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="booking-submit text-end">
+                <button type="submit" class="btn btn-primary">
+                  <i class="bi bi-check-circle"></i> Confirm Booking
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="customer-panel">
+          <div class="customer-header mb-3">
+            <div>
+              <p class="customer-kicker">History</p>
+              <h2>My Bookings</h2>
+            </div>
+            <div class="customer-history-actions">
+              <span id="bookingCount" class="customer-muted">0 Bookings</span>
+              <a class="btn btn-outline-primary" href="/customer/my-bookings/">
+                View all bookings
+              </a>
+            </div>
+          </div>
+          <div id="bookingsList"></div>
+          <div id="emptyBookings" class="customer-empty">
+            <i class="bi bi-calendar-x fs-2"></i>
+            <h4>No bookings yet</h4>
+            <p>Choose a service above or browse all available services.</p>
+            <a href="/customer/services/" class="btn btn-primary"
+              >Browse Services</a
+            >
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="/static/js/bookings.js"></script>
+    <script src="/static/customer/customer-portal.js"></script>
+    <script>initCustomerPage("dashboard");</script>
+  </body>
+</html>

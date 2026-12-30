@@ -1,0 +1,173 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/css/dashboard.css' %}">{{ block.super }}{% endblock %}
+
+{% block coltype %}colMS{% endblock %}
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+
+{% block content %}
+<section class="admin-dashboard-intro" aria-label="{% translate 'Dashboard introduction' %}">
+  <div class="admin-dashboard-copy">
+    <span class="admin-dashboard-eyebrow">{% translate 'FIXORA OPERATIONS' %}</span>
+    <p>{% translate 'Manage bookings, review provider applications, and keep service running smoothly.' %}</p>
+  </div>
+  <a class="admin-dashboard-link" href="#content-main">
+    {% translate 'View all records' %}
+    <span aria-hidden="true">↘</span>
+  </a>
+</section>
+<section class="admin-quick-actions" aria-label="{% translate 'Quick actions' %}">
+  <a class="admin-quick-action" href="{% url 'admin:booking_booking_changelist' %}">
+    <span class="admin-quick-action-icon" aria-hidden="true">01</span>
+    <span class="admin-quick-action-copy">
+      <strong>{% translate 'Bookings' %}</strong>
+      <small>{% translate 'Review service requests' %}</small>
+    </span>
+    <span class="admin-quick-action-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="admin-quick-action" href="{% url 'admin:booking_providerprofile_changelist' %}">
+    <span class="admin-quick-action-icon" aria-hidden="true">02</span>
+    <span class="admin-quick-action-copy">
+      <strong>{% translate 'Providers' %}</strong>
+      <small>{% translate 'Manage applications' %}</small>
+    </span>
+    <span class="admin-quick-action-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="admin-quick-action" href="{% url 'admin:booking_customerprofile_changelist' %}">
+    <span class="admin-quick-action-icon" aria-hidden="true">03</span>
+    <span class="admin-quick-action-copy">
+      <strong>{% translate 'Customers' %}</strong>
+      <small>{% translate 'View customer profiles' %}</small>
+    </span>
+    <span class="admin-quick-action-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="admin-quick-action" href="{% url 'admin:booking_review_changelist' %}">
+    <span class="admin-quick-action-icon" aria-hidden="true">04</span>
+    <span class="admin-quick-action-copy">
+      <strong>{% translate 'Reviews' %}</strong>
+      <small>{% translate 'Monitor customer feedback' %}</small>
+    </span>
+    <span class="admin-quick-action-arrow" aria-hidden="true">→</span>
+  </a>
+</section>
+<section class="admin-dashboard-stats" aria-label="{% translate 'Operations overview' %}">
+  {% if booking_dashboard_stats %}
+  <a class="admin-stat-card" href="{% url 'admin:booking_booking_changelist' %}">
+    <span class="admin-stat-label">{% translate 'Total bookings' %}</span>
+    <strong>{{ booking_dashboard_stats.total }}</strong>
+    <small>{% translate 'All service requests' %}</small>
+  </a>
+  <a class="admin-stat-card admin-stat-attention" href="{% url 'admin:booking_booking_changelist' %}?booking_status__exact=Pending">
+    <span class="admin-stat-label">{% translate 'Pending bookings' %}</span>
+    <strong>{{ booking_dashboard_stats.pending }}</strong>
+    <small>{% translate 'Awaiting action' %}</small>
+  </a>
+  <a class="admin-stat-card" href="{% url 'admin:booking_booking_changelist' %}?booking_status__exact=Completed">
+    <span class="admin-stat-label">{% translate 'Completed bookings' %}</span>
+    <strong>{{ booking_dashboard_stats.completed }}</strong>
+    <small>{% translate 'Successfully completed' %}</small>
+  </a>
+  {% endif %}
+  {% if pending_provider_count != None %}
+  <a class="admin-stat-card {% if pending_provider_count %}admin-stat-attention{% endif %}" href="{% url 'admin:booking_providerprofile_changelist' %}?status__exact=Pending+review">
+    <span class="admin-stat-label">{% translate 'Providers to review' %}</span>
+    <strong>{{ pending_provider_count }}</strong>
+    <small>{% translate 'Applications awaiting review' %}</small>
+  </a>
+  {% endif %}
+  {% if customer_profile_count != None %}
+  <a class="admin-stat-card" href="{% url 'admin:booking_customerprofile_changelist' %}">
+    <span class="admin-stat-label">{% translate 'Customer profiles' %}</span>
+    <strong>{{ customer_profile_count }}</strong>
+    <small>{% translate 'Registered customers' %}</small>
+  </a>
+  {% endif %}
+</section>
+<section class="admin-dashboard-lists" aria-label="{% translate 'Work queues' %}">
+  {% if booking_dashboard_stats %}
+  <div class="admin-dashboard-panel">
+    <div class="admin-dashboard-panel-heading">
+      <h2>{% translate 'Recent bookings' %}</h2>
+      <a href="{% url 'admin:booking_booking_changelist' %}">{% translate 'View all' %}</a>
+    </div>
+    {% if recent_bookings %}
+    <ul class="admin-dashboard-list">
+      {% for booking in recent_bookings %}
+      <li>
+        <a class="admin-dashboard-list-main" href="{% url 'admin:booking_booking_change' booking.pk %}">
+          <strong>{{ booking.service_name }}</strong>
+          <small>{{ booking.customer.email }} · {{ booking.date|date:"M j, Y" }}</small>
+        </a>
+        <span class="admin-status-badge admin-status-{{ booking.booking_status|slugify }}">{{ booking.get_booking_status_display }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="admin-dashboard-empty">{% translate 'No bookings yet.' %}</p>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if pending_provider_count != None %}
+  <div class="admin-dashboard-panel">
+    <div class="admin-dashboard-panel-heading">
+      <h2>{% translate 'Provider review queue' %}</h2>
+      <a href="{% url 'admin:booking_providerprofile_changelist' %}?status__exact=Pending+review">{% translate 'View queue' %}</a>
+    </div>
+    {% if pending_providers %}
+    <ul class="admin-dashboard-list">
+      {% for provider in pending_providers %}
+      <li>
+        <a class="admin-dashboard-list-main" href="{% url 'admin:booking_providerprofile_change' provider.pk %}">
+          <strong>{{ provider.user.get_full_name|default:provider.user.email }}</strong>
+          <small>{{ provider.service|default:_('Service not specified') }}{% if provider.city %} · {{ provider.city }}{% endif %}</small>
+        </a>
+        <span class="admin-status-badge admin-status-pending">{% translate 'Needs review' %}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="admin-dashboard-empty">{% translate 'No provider applications are waiting for review.' %}</p>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+<div id="content-main">
+  {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</div>
+{% endblock %}
+
+{% block sidebar %}
+<div id="content-related">
+  <div class="module" id="recent-actions-module">
+    <h2>{% translate 'Recent actions' %}</h2>
+    <h3>{% translate 'My actions' %}</h3>
+    {% load log %}
+    {% get_admin_log 10 as admin_log for_user user %}
+    {% if not admin_log %}
+      <p>{% translate 'None available' %}</p>
+    {% else %}
+      <ul class="actionlist">
+        {% for entry in admin_log %}
+          <li class="{% if entry.is_addition %}addlink{% endif %}{% if entry.is_change %}changelink{% endif %}{% if entry.is_deletion %}deletelink{% endif %}">
+            <span class="visually-hidden">{% if entry.is_addition %}{% translate 'Added:' %}{% elif entry.is_change %}{% translate 'Changed:' %}{% elif entry.is_deletion %}{% translate 'Deleted:' %}{% endif %}</span>
+            {% if entry.is_deletion or not entry.get_admin_url %}
+              {{ entry.object_repr }}
+            {% else %}
+              <a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>
+            {% endif %}
+            <br>
+            {% if entry.content_type %}
+              <span class="mini quiet">{% filter capfirst %}{{ entry.content_type.name }}{% endfilter %}</span>
+            {% else %}
+              <span class="mini quiet">{% translate 'Unknown content' %}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

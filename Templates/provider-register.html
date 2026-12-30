@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fixora - Provider Register</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/auth.css?v=3" />
+  </head>
+  <body class="auth-page">
+    {% include "partials/site-navbar.html" with active_page="provider-register" %}
+
+    <main class="auth-main">
+      <div class="container">
+        <div class="auth-layout">
+          <section class="auth-intro">
+            <div class="auth-eyebrow">Build your profile</div>
+            <h1>Create your <span>provider account</span>.</h1>
+            <p>Join Fixora and start connecting with customers who need reliable home services.</p>
+            <ul class="auth-points">
+              <li><i class="bi bi-check-circle-fill"></i> Match with local service requests</li>
+              <li><i class="bi bi-check-circle-fill"></i> Showcase your expertise and city</li>
+              <li><i class="bi bi-check-circle-fill"></i> Track your bookings and reviews</li>
+            </ul>
+          </section>
+
+          <section class="auth-card auth-card-provider">
+            <div class="auth-role-badge"><i class="bi bi-person-workspace"></i> Provider account</div>
+            <nav class="auth-account-switch" aria-label="Choose account type">
+              <a href="/register/"><i class="bi bi-person"></i> Customer</a>
+              <a class="active" aria-current="page" href="/provider-register/?provider=1"><i class="bi bi-person-workspace"></i> Provider</a>
+            </nav>
+            <div class="auth-card-header">
+              <h2>Create provider account</h2>
+              <p>Set up your account to apply as a provider.</p>
+            </div>
+            <div id="authMessage" aria-live="polite" aria-atomic="true"></div>
+            <form id="registerForm" class="auth-form" data-auth-api="provider">
+              <div class="auth-field">
+                <label for="registerName">Full name</label>
+                <div class="auth-input">
+                  <i class="bi bi-person"></i>
+                  <input id="registerName" type="text" placeholder="Your full name" autocomplete="name" required />
+                </div>
+              </div>
+
+              <div class="auth-field">
+                <label for="registerEmail">Email address</label>
+                <div class="auth-input">
+                  <i class="bi bi-envelope"></i>
+                  <input id="registerEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
+                </div>
+              </div>
+
+              <div class="auth-field">
+                <label for="registerPhone">Mobile number</label>
+                <div class="auth-input">
+                  <i class="bi bi-phone"></i>
+                  <input id="registerPhone" type="tel" placeholder="Enter 10-digit mobile number" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required />
+                </div>
+              </div>
+
+              <div class="auth-field d-none" id="registerOtpField">
+                <label for="registerOtp">Mobile OTP</label>
+                <div class="auth-input">
+                  <i class="bi bi-shield-lock"></i>
+                  <input id="registerOtp" type="text" placeholder="Enter 6-digit OTP" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" />
+                </div>
+              </div>
+
+              <div class="auth-field">
+                <label for="registerPassword">Create password</label>
+                <div class="auth-input">
+                  <i class="bi bi-lock"></i>
+                  <input id="registerPassword" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" aria-describedby="registerPasswordHint registerPasswordStrengthLabel" data-password-strength required />
+                  <button class="password-toggle" type="button" data-password-toggle data-target="registerPassword" aria-label="Show password"><i class="bi bi-eye"></i></button>
+                </div>
+                <div class="password-strength" aria-hidden="true"><span id="registerPasswordStrength"></span></div>
+                <p class="password-hint" id="registerPasswordHint">Use at least 8 characters. A longer, varied password is stronger.</p>
+                <p class="password-strength-label" id="registerPasswordStrengthLabel" aria-live="polite">Password strength: not entered</p>
+              </div>
+
+              <label class="auth-check"><input type="checkbox" required /> I agree to the Fixora terms and privacy policy.</label>
+              <button class="auth-submit" type="submit">Create provider account <i class="bi bi-arrow-right"></i></button>
+            </form>
+            <div class="auth-divider">Already registered?</div>
+            <p class="auth-footer">Sign in to continue with your provider account. <a href="/provider-login/?provider=1">Provider sign in</a></p>
+            <p class="auth-role-footer">Looking for home services? <a href="/register/">Create a customer account</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has("provider")) {
+        url.searchParams.set("provider", "1");
+        window.history.replaceState({}, "", url);
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/auth-pages.js?v=4"></script>
+  </body>
+</html>

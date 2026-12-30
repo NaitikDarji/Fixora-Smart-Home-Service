@@ -1,0 +1,102 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Contact Fixora customer support about home-service bookings, provider applications, or your account." />
+    <title>Contact Us - Fixora Smart Home Service</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=11" />
+    <link rel="stylesheet" href="{% static 'css/info-pages.css' %}" />
+  </head>
+  <body>
+    {% include "partials/site-navbar.html" with active_page="contact" %}
+
+    <main>
+      <section class="info-hero info-hero-compact">
+        <div class="container info-hero-content">
+          <span class="info-eyebrow"><i class="bi bi-chat-dots"></i> Contact Fixora</span>
+          <h1>We’re here to <span>help you move forward.</span></h1>
+          <p>Questions about a booking or provider application? Send us a message and our support team will get back to you.</p>
+        </div>
+        <div class="info-hero-shape" aria-hidden="true"><i class="bi bi-headset"></i></div>
+      </section>
+
+      <section class="info-section contact-section">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="contact-details">
+                <span class="info-eyebrow">Get in touch</span>
+                <h2>Talk to the Fixora team</h2>
+                <p>For help with service requests, accounts, or joining as a professional, contact us using the details below.</p>
+                <a class="contact-method" href="mailto:support@fixora.com">
+                  <span><i class="bi bi-envelope"></i></span>
+                  <span><small>Email support</small><strong>support@fixora.com</strong></span>
+                </a>
+                <a class="contact-method" href="tel:+919876543210">
+                  <span><i class="bi bi-telephone"></i></span>
+                  <span><small>Call our team</small><strong>+91 98765 43210</strong></span>
+                </a>
+                <div class="contact-response-note"><i class="bi bi-clock"></i> Send us a message anytime. We’ll respond as soon as we can.</div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <section class="contact-form-card">
+                <h2>Send us a message</h2>
+                <p class="text-muted">Fields marked with * are required.</p>
+                {% if sent %}
+                  <div class="alert alert-success" role="status">Thanks for contacting Fixora. Your message has been sent.</div>
+                {% endif %}
+                {% if form.non_field_errors %}
+                  <div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
+                {% endif %}
+                <form method="post" action="{% url 'contact' %}" class="contact-form">
+                  {% csrf_token %}
+                  <div>
+                    <label for="{{ form.name.id_for_label }}">Your name *</label>
+                    <input class="form-control" id="{{ form.name.id_for_label }}" name="{{ form.name.html_name }}" value="{{ form.name.value|default_if_none:'' }}" autocomplete="name" maxlength="100" required />
+                    {% if form.name.errors %}<div class="field-error">{{ form.name.errors }}</div>{% endif %}
+                  </div>
+                  <div>
+                    <label for="{{ form.email.id_for_label }}">Email address *</label>
+                    <input class="form-control" id="{{ form.email.id_for_label }}" type="email" name="{{ form.email.html_name }}" value="{{ form.email.value|default_if_none:'' }}" autocomplete="email" maxlength="254" required />
+                    {% if form.email.errors %}<div class="field-error">{{ form.email.errors }}</div>{% endif %}
+                  </div>
+                  <div>
+                    <label for="{{ form.subject.id_for_label }}">Subject *</label>
+                    <input class="form-control" id="{{ form.subject.id_for_label }}" name="{{ form.subject.html_name }}" value="{{ form.subject.value|default_if_none:'' }}" maxlength="150" required />
+                    {% if form.subject.errors %}<div class="field-error">{{ form.subject.errors }}</div>{% endif %}
+                  </div>
+                  <div>
+                    <label for="{{ form.message.id_for_label }}">How can we help? *</label>
+                    <textarea class="form-control" id="{{ form.message.id_for_label }}" name="{{ form.message.html_name }}" rows="5" maxlength="3000" required>{{ form.message.value|default_if_none:'' }}</textarea>
+                    {% if form.message.errors %}<div class="field-error">{{ form.message.errors }}</div>{% endif %}
+                  </div>
+                  <button class="btn btn-primary btn-lg" type="submit">Send message <i class="bi bi-arrow-right"></i></button>
+                </form>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer info-footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5"><h4><i class="bi bi-tools"></i> Fixora</h4><p>Your home, in good hands. Find trusted local professionals for repairs, cleaning, and everyday home care.</p></div>
+          <div class="col-6 col-md-4 col-lg-2"><h5>Explore</h5><a href="/">Home</a><a href="/services/">Services</a><a href="/about-us/">About Us</a></div>
+          <div class="col-6 col-md-4 col-lg-2"><h5>Accounts</h5><a href="/login/">Customer Login</a><a href="/register/">Customer Register</a><a href="/provider-login/?provider=1">Provider Login</a><a href="/provider-register/?provider=1">Provider Register</a></div>
+          <div class="col-md-4 col-lg-3"><h5>Contact</h5><a href="/contact-us/">Contact Fixora</a><a href="mailto:support@fixora.com">support@fixora.com</a><a href="tel:+919876543210">+91 98765 43210</a></div>
+        </div>
+        {% include "partials/footer-provider-walk.html" %}
+        <hr />
+        <p class="mb-0 text-center">© 2026 Fixora Smart Home Service. All Rights Reserved.</p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

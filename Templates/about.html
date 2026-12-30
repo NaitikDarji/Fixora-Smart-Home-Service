@@ -1,0 +1,104 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learn how Fixora makes it easier to find trusted professionals for home repairs, cleaning, and maintenance." />
+    <title>About Us - Fixora Smart Home Service</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=11" />
+    <link rel="stylesheet" href="{% static 'css/info-pages.css' %}" />
+  </head>
+  <body>
+    {% include "partials/site-navbar.html" with active_page="about" %}
+
+    <main>
+      <section class="info-hero">
+        <div class="container info-hero-content">
+          <span class="info-eyebrow"><i class="bi bi-house-heart"></i> About Fixora</span>
+          <h1>Home care should feel <span>simple and dependable.</span></h1>
+          <p>Fixora helps people connect with local home-service professionals for repairs, cleaning, and everyday maintenance.</p>
+          <a class="btn btn-primary btn-lg" href="/services/">Explore services <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="info-hero-shape" aria-hidden="true"><i class="bi bi-house-gear"></i></div>
+      </section>
+
+      <section class="info-section">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+              <span class="info-eyebrow">Why we’re here</span>
+              <h2>Less time searching. More confidence getting things done.</h2>
+            </div>
+            <div class="col-lg-6">
+              <p class="info-body-copy">Finding help for your home can take too much time. Fixora brings service categories, booking details, and provider updates together in one place, so customers can make a request and follow its progress.</p>
+              <p class="info-body-copy">We also give professionals a way to share their experience, receive matching service requests, and grow their local service business.</p>
+            </div>
+          </div>
+          <div class="row g-4 info-values">
+            <div class="col-md-4">
+              <article class="info-value-card">
+                <span><i class="bi bi-search-heart"></i></span>
+                <h3>Easy to find</h3>
+                <p>Browse home services and discover approved professionals by service and city.</p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="info-value-card">
+                <span><i class="bi bi-calendar2-check"></i></span>
+                <h3>Clear booking</h3>
+                <p>Share what you need, choose a convenient time, and keep your request details together.</p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="info-value-card">
+                <span><i class="bi bi-shield-check"></i></span>
+                <h3>Accountable service</h3>
+                <p>Provider applications are reviewed, and booking updates help both sides stay informed.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-cta">
+        <div class="container info-cta-inner">
+          <div>
+            <span class="info-eyebrow">A better home-service experience</span>
+            <h2>Let’s get your next home task moving.</h2>
+          </div>
+          <a class="btn btn-light btn-lg" href="/services/">Find a service <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer info-footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <h4><i class="bi bi-tools"></i> Fixora</h4>
+            <p>Your home, in good hands. Find trusted local professionals for repairs, cleaning, and everyday home care.</p>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <h5>Explore</h5>
+            <a href="/">Home</a><a href="/services/">Services</a><a href="/about-us/">About Us</a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <h5>Accounts</h5>
+            <a href="/login/">Customer Login</a><a href="/register/">Customer Register</a><a href="/provider-login/?provider=1">Provider Login</a><a href="/provider-register/?provider=1">Provider Register</a>
+          </div>
+          <div class="col-md-4 col-lg-3">
+            <h5>Contact</h5>
+            <a href="/contact-us/">Contact Fixora</a><a href="mailto:support@fixora.com">support@fixora.com</a><a href="tel:+919876543210">+91 98765 43210</a>
+          </div>
+        </div>
+        {% include "partials/footer-provider-walk.html" %}
+        <hr />
+        <p class="mb-0 text-center">© 2026 Fixora Smart Home Service. All Rights Reserved.</p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
